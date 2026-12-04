@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParaNajouaStep — Coming Soon</title>
+<meta name="description" content="ParaNajouaStep — Santé, beauté et bien-être. Notre nouveau site arrive très bientôt.">
+<meta name="theme-color" content="#f8f8f0">
+<meta property="og:title" content="ParaNajouaStep — Coming Soon">
+<meta property="og:description" content="Santé, beauté et bien-être, à portée de clic.">
+<meta property="og:image" content="assets/logo-poster.jpg">
+<link rel="icon" href="assets/logo-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f8f0;
+    --bg-center: #fdfdf9;
+    --green: #0d4a2a;
+    --leaf: #5aa62b;
+    --gold: #c9962e;
+    --gold-2: #e0b35a;
+    --ink: #1f2a22;
+    --muted: #5b6458;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow-x: hidden; overflow-x: clip; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 30% 45%, var(--bg-center) 0%, var(--bg) 60%, #f3f4e8 100%);
+    color: var(--ink);
+    font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Drifting leaves */
+  .leaves { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .leaves i {
+    position: absolute; top: -20px; width: 9px; height: 5px; border-radius: 50% 0;
+    background: var(--leaf); opacity: .25; animation: fall linear infinite;
+  }
+  .leaves i:nth-child(3n) { background: var(--gold); width: 5px; height: 5px; border-radius: 50%; }
+  @keyframes fall {
+    to { transform: translate(var(--dx, 40px), 110vh) rotate(540deg); }
+  }
+
+  main {
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 64px) clamp(16px, 5vw, 64px);
+  }
+
+  .logo {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 520px);
+    aspect-ratio: 1;
+    --fade: linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent),
+            linear-gradient(180deg, transparent, #000 13%, #000 87%, transparent);
+    -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in;
+            mask-image: var(--fade);         mask-composite: intersect;
+  }
+  .glow { position: relative; justify-self: end; width: min(100%, 520px); }
+  .glow::before {
+    content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle, #fdfdfb 40%, rgba(253,253,251,0) 70%);
+  }
+  .glow .logo { width: 100%; }
+  .logo video, .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .divider {
+    width: 1px; align-self: stretch; max-height: 420px; margin: auto 0;
+    background: linear-gradient(transparent, var(--gold), transparent);
+    transform-origin: top; animation: grow 1s 3.6s both ease-out;
+  }
+  @keyframes grow { from { transform: scaleY(0); } }
+
+  .copy { max-width: 460px; }
+  .copy > * { animation: rise .9s both cubic-bezier(.2,.7,.2,1); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border: 1px solid #e3dfcc; border-radius: 999px;
+    background: rgba(255,255,255,.6); font-weight: 700; font-size: .9rem; color: var(--green);
+    animation-delay: 4s;
+  }
+  .badge::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf);
+    box-shadow: 0 0 0 0 rgba(90,166,43,.5); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(90,166,43,0); } 100% { box-shadow: 0 0 0 0 rgba(90,166,43,0); } }
+
+  h1 { font-family: "Playfair Display", Georgia, serif; line-height: .95; margin: 18px 0 28px; }
+  h1 .coming {
+    display: block; color: var(--green); font-weight: 800;
+    font-size: clamp(3.2rem, 8vw, 6.4rem); animation: rise .9s 4.3s both cubic-bezier(.2,.7,.2,1);
+  }
+  h1 .soon {
+    display: block; font-style: italic; font-weight: 600;
+    font-size: clamp(3rem, 7.4vw, 6rem); padding-left: .55em;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--gold));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: rise .9s 4.6s both cubic-bezier(.2,.7,.2,1);
+  }
+  h1 { animation: none !important; }
+
+  .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; animation-delay: 5s; }
+  .lead strong { color: var(--green); }
+
+  .progress {
+    margin: 22px 0 10px; height: 4px; border-radius: 4px; background: #e9e8dc; overflow: hidden;
+    animation-delay: 5.3s;
+  }
+  .progress span {
+    display: block; height: 100%; width: 72%; border-radius: inherit;
+    background: linear-gradient(90deg, #e9e8dc, var(--leaf));
+    transform-origin: left; animation: load 2.2s 5.5s both ease-out;
+  }
+  @keyframes load { from { transform: scaleX(0); } }
+  .note { font-size: .92rem; color: var(--muted); animation-delay: 5.5s; }
+
+  footer {
+    margin-top: clamp(32px, 8vh, 80px); font-size: .82rem; color: var(--muted);
+    animation-delay: 5.8s;
+  }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  /* Tablet & phone: stack */
+  @media (max-width: 860px), (orientation: portrait) and (max-width: 1024px) {
+    main {
+      grid-template-columns: 1fr;
+      align-content: center;
+      justify-items: center;
+      overflow: hidden;
+      text-align: center;
+      gap: 8px;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+    .glow { justify-self: center; width: min(88vw, 440px); margin-bottom: -12px; }
+    .divider { display: none; }
+    .copy { max-width: 560px; }
+    h1 { margin: 14px 0 18px; }
+    h1 .soon { padding-left: 0; }
+    .progress { margin-left: auto; margin-right: auto; max-width: 320px; }
+    footer { margin-top: 28px; }
+    /* Logo animation already plays on its own; bring text in sooner on small screens */
+    .badge { animation-delay: 3.4s; }
+    h1 .coming { animation-delay: 3.6s; }
+    h1 .soon { animation-delay: 3.8s; }
+    .lead { animation-delay: 4.1s; }
+    .progress { animation-delay: 4.3s; }
+    .progress span { animation-delay: 4.4s; }
+    .note { animation-delay: 4.5s; }
+    footer { animation-delay: 4.7s; }
+  }
+
+  /* Short landscape phones */
+  @media (orientation: landscape) and (max-height: 500px) {
+    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); text-align: left; justify-items: stretch; gap: 24px; }
+    .glow { width: min(100%, 78vh); justify-self: end; margin: 0; }
+    .divider { display: none; }
+    h1 .coming { font-size: 3rem; } h1 .soon { font-size: 2.8rem; padding-left: .5em; }
+    h1 { margin: 10px 0 12px; }
+    .progress { margin-left: 0; }
+    footer { margin-top: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .leaves { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="leaves" aria-hidden="true"></div>
+
+  <main>
+    <div class="glow"><div class="logo">
+      <video autoplay muted playsinline preload="auto" poster="assets/logo-poster.jpg" aria-label="Logo ParaNajouaStep — Santé, Beauté, Bien-être. Prenez soin de vous.">
+        <source src="assets/logo.webm" type="video/webm">
+        <source src="assets/logo.mp4" type="video/mp4">
+        <img src="assets/logo-poster.jpg" alt="ParaNajouaStep — Santé, Beauté, Bien-être">
+      </video>
+    </div></div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section class="copy">
+      <span class="badge">Site en construction</span>
+      <h1><span class="coming">Coming</span><span class="soon">Soon</span></h1>
+      <p class="lead">Notre nouveau site arrive très bientôt.<br><strong>Santé, beauté et bien-être</strong>, à portée de clic.</p>
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <p class="note">Nous préparons quelque chose de beau pour vous</p>
+      <footer>© <span id="y">2026</span> ParaNajouaStep · Prenez soin de vous</footer>
+    </section>
+  </main>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // Reduced motion: show the final logo frame instead of the animation
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var v = document.querySelector('.logo video');
+    v.removeAttribute('autoplay'); v.pause();
+  } else {
+    var box = document.querySelector('.leaves');
+    var n = innerWidth < 600 ? 14 : 26;
+    for (var i = 0; i < n; i++) {
+      var l = document.createElement('i');
+      l.style.left = (Math.random() * 100) + 'vw';
+      l.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      l.style.animationDuration = (12 + Math.random() * 14) + 's';
+      l.style.animationDelay = (-Math.random() * 26) + 's';
+      box.appendChild(l);
+    }
+  }
+</script>
+</body>
+</html>
